@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard with Balance Card</title>
+  <style>
+    :root {
+      --bg-header: #4CAF50;
+      --bg-sidebar: #f0f0f0;
+      --bg-main: #ffffff;
+      --bg-footer: #4CAF50;
+      --text-color: #000000;
+    }
+
+    body.dark {
+      --bg-header: #222;
+      --bg-sidebar: #333;
+      --bg-main: #111;
+      --bg-footer: #222;
+      --text-color: #f0f0f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text-color);
+      background-color: var(--bg-main);
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: 200px 1fr;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    }
+
+    header {
+      grid-area: header;
+      background-color: var(--bg-header);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    aside {
+      grid-area: sidebar;
+      background-color: var(--bg-sidebar);
+      padding: 1rem;
+    }
+
+    main {
+      grid-area: main;
+      padding: 2rem;
+      background-color: var(--bg-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    footer {
+      grid-area: footer;
+      background-color: var(--bg-footer);
+      text-align: center;
+      color: white;
+      padding: 0.75rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    a {
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    .home-link,
+    .users-link,
+    .settings-link {
+      color: purple;
+    }
+
+    .theme-toggle {
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    /* Card styling from second code */
+    .container {
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      text-align: center;
+    }
+
+    .balance {
+      font-size: 32px;
+      color: green;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .deposit {
+      background-color: #289642;
+      color: white;
+    }
+
+    .withdraw {
+      background-color: #fc0000;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main"
+          "footer";
+      }
+
+      aside {
+        border-top: 1px solid #ccc;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 20px;
+      }
+
+      .balance {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+    <label class="theme-toggle">
+      <input type="checkbox" id="themeSwitch" /> Dark Mode
+    </label>
+  </header>
+
+  <aside>
+    <ul>
+      <li><a href="#" class="home-link">Home</a></li>
+      <li><a href="#" class="users-link">Users</a></li>
+      <li><a href="#" class="settings-link">Settings</a></li>
+    </ul>
+  </aside>
+
+  
+
+  <footer>
+    &copy; 2025 Admin Panel
+  </footer>
+
+  <script>
+    const themeSwitch = document.getElementById('themeSwitch');
+    themeSwitch.addEventListener('change', () => {
+      document.body.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>
+ 
